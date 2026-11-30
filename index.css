@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --white: #ffffff;
+  --bg: #f6f7fb;
+  --dark: #1f2333;
+  --text: #2d3142;
+  --muted: #6b7085;
+  --border: #e4e6ef;
+  --accent: #4f6bed;
+  --accent-hover: #3b55d1;
+  --radius: 12px;
+  --shadow-sm: 0 2px 8px rgba(31, 35, 51, 0.06);
+  --shadow-md: 0 12px 28px rgba(31, 35, 51, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+main.container {
+  flex: 1;
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  color: var(--dark);
+  margin-bottom: 12px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+h1 + p {
+  max-width: 600px;
+  margin: 0 auto 12px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: var(--dark);
+  color: var(--white);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #d5d8e6;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Products ===== */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+  justify-content: center;
+  gap: 24px;
+  margin: 32px 0;
+}
+
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--bg);
+  margin-bottom: 14px;
+}
+
+.product-card h3 {
+  font-size: 18px;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 0;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+/* زرار "See All Products" في النص */
+.product-list + .button,
+.product-list + button,
+.product-list + a {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* ===== Buttons ===== */
+button,
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover,
+.button:hover {
+  background: var(--accent-hover);
+}
+
+button:active,
+.button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+.button:focus-visible,
+.nav-links a:focus-visible {
+  outline: 3px solid rgba(79, 107, 237, 0.4);
+  outline-offset: 2px;
+}
+
+/* ===== Not found ===== */
+.not-found {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.not-found h1 {
+  font-size: 64px;
+  color: var(--accent);
+}
+
+.not-found p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--dark);
+  color: #b9bdd0;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.footer p {
+  margin: 0;
+}
